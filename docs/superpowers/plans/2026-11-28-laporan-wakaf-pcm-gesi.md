@@ -35,7 +35,7 @@
 - Consumes: none.
 - Produces: `window.WAKAF_CONFIG` with `sheetCsvUrl`, `targetDana`, `bankAccounts`, `qrisImagePath`, `title`, `footerNote`.
 
-- [ ] **Step 1: Initialize git and move the QRIS asset**
+- [x] **Step 1: Initialize git and move the QRIS asset**
 
 ```bash
 cd /home/ali/Documents/Work/PCM/kas-wakaf-mobil
@@ -44,7 +44,7 @@ mkdir -p assets
 mv "Qris-KL GESI.jpeg" "assets/qris-kl-gesi.jpeg"
 ```
 
-- [ ] **Step 2: Create `.gitignore`**
+- [x] **Step 2: Create `.gitignore`**
 
 ```gitignore
 .DS_Store
@@ -52,7 +52,7 @@ node_modules/
 *.log
 ```
 
-- [ ] **Step 3: Create `config.js`**
+- [x] **Step 3: Create `config.js`**
 
 ```js
 window.WAKAF_CONFIG = {
@@ -71,7 +71,7 @@ window.WAKAF_CONFIG = {
 };
 ```
 
-- [ ] **Step 4: Verify the asset and config syntax**
+- [x] **Step 4: Verify the asset and config syntax**
 
 ```bash
 test -f "assets/qris-kl-gesi.jpeg" && echo "QRIS OK"
@@ -85,7 +85,7 @@ QRIS OK
 config OK
 ```
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add .gitignore config.js assets/qris-kl-gesi.jpeg docs/superpowers/specs docs/superpowers/plans
@@ -126,7 +126,7 @@ git commit -m "chore: scaffold project config, docs, and QRIS asset"
   }
   ```
 
-- [ ] **Step 1: Create the failing utility tests**
+- [x] **Step 1: Create the failing utility tests**
 
 Create `tests/data.test.js` with:
 
@@ -188,7 +188,7 @@ test("formatRupiah renders dot-separated rupiah amounts", () => {
 });
 ```
 
-- [ ] **Step 2: Run the tests to confirm they fail**
+- [x] **Step 2: Run the tests to confirm they fail**
 
 ```bash
 node --test tests/data.test.js
@@ -196,7 +196,7 @@ node --test tests/data.test.js
 
 Expected: FAIL with `Cannot find module '../data.js'`.
 
-- [ ] **Step 3: Create `data.js` with the utility functions**
+- [x] **Step 3: Create `data.js` with the utility functions**
 
 ```js
 (function (global) {
@@ -316,7 +316,7 @@ Expected: FAIL with `Cannot find module '../data.js'`.
 })(typeof globalThis !== "undefined" ? globalThis : this);
 ```
 
-- [ ] **Step 4: Run the utility tests**
+- [x] **Step 4: Run the utility tests**
 
 ```bash
 node --test tests/data.test.js
@@ -324,7 +324,7 @@ node --test tests/data.test.js
 
 Expected: PASS for all 6 tests.
 
-- [ ] **Step 5: Add the failing dataset tests**
+- [x] **Step 5: Add the failing dataset tests**
 
 Append to `tests/data.test.js`:
 
@@ -382,7 +382,7 @@ test("buildDataset throws when required headers are missing", () => {
 });
 ```
 
-- [ ] **Step 6: Run the tests to confirm the dataset tests fail**
+- [x] **Step 6: Run the tests to confirm the dataset tests fail**
 
 ```bash
 node --test tests/data.test.js
@@ -390,7 +390,7 @@ node --test tests/data.test.js
 
 Expected: FAIL because `findHeaderRow` and `buildDataset` are not exported yet.
 
-- [ ] **Step 7: Add `findHeaderRow` and `buildDataset` to `data.js`**
+- [x] **Step 7: Add `findHeaderRow` and `buildDataset` to `data.js`**
 
 Insert these functions **before** the `const api = {` line in `data.js`:
 
@@ -513,7 +513,7 @@ Then update the `api` object in `data.js` to include the new functions:
   };
 ```
 
-- [ ] **Step 8: Run the full data test suite**
+- [x] **Step 8: Run the full data test suite**
 
 ```bash
 node --test tests/data.test.js
@@ -521,7 +521,7 @@ node --test tests/data.test.js
 
 Expected: PASS for all 9 tests.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add data.js tests/data.test.js
@@ -540,7 +540,7 @@ git commit -m "feat: add tested spreadsheet parsing and waqf calculations"
 - Consumes: `assets/qris-kl-gesi.jpeg` from Task 1.
 - Produces these DOM IDs used by Task 4: `status`, `retry-button`, `content`, `total-collected`, `progress-bar`, `progress-percent`, `target-amount`, `target-remaining`, `total-income`, `total-expense`, `donor-count`, `leaderboard-body`, `history-body`, `bank-list`, `qris-image`, `qris-fallback`, `last-updated`, `reload-button`, `footer-note`.
 
-- [ ] **Step 1: Create `index.html`**
+- [x] **Step 1: Create `index.html`**
 
 ```html
 <!doctype html>
@@ -636,7 +636,7 @@ git commit -m "feat: add tested spreadsheet parsing and waqf calculations"
 </html>
 ```
 
-- [ ] **Step 2: Create `styles.css`**
+- [x] **Step 2: Create `styles.css`**
 
 ```css
 :root {
@@ -1021,7 +1021,7 @@ th {
 }
 ```
 
-- [ ] **Step 3: Verify the page structure**
+- [x] **Step 3: Verify the page structure**
 
 ```bash
 python3 -m http.server 8000
@@ -1029,7 +1029,7 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000` in a browser. Expected: the hero and footer are visible, and the content container exists in the DOM but is hidden until Task 4 adds `app.js`. Stop the server with `Ctrl+C` after checking.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add index.html styles.css
@@ -1047,7 +1047,7 @@ git commit -m "feat: add report page structure and responsive styling"
 - Consumes: `window.WAKAF_CONFIG` from Task 1, `window.WakafData` from Task 2, and the DOM IDs from Task 3.
 - Produces: a rendered report, reload/retry handlers, bank copy buttons, and QRIS fallback behavior.
 
-- [ ] **Step 1: Create `app.js`**
+- [x] **Step 1: Create `app.js`**
 
 ```js
 (function () {
@@ -1298,7 +1298,7 @@ git commit -m "feat: add report page structure and responsive styling"
 })();
 ```
 
-- [ ] **Step 2: Serve the site locally**
+- [x] **Step 2: Serve the site locally**
 
 ```bash
 python3 -m http.server 8000
@@ -1306,7 +1306,7 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000`.
 
-- [ ] **Step 3: Verify the rendered values against the current Sheet**
+- [x] **Step 3: Verify the rendered values against the current Sheet**
 
 Expected values for the current spreadsheet (all rows with `Status = Lunas`):
 
@@ -1333,7 +1333,7 @@ Also verify:
 
 Stop the local server with `Ctrl+C` after checking.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add app.js
@@ -1354,7 +1354,7 @@ git commit -m "feat: fetch spreadsheet data and render waqf report"
 - Consumes: `index.html`, `styles.css`, `config.js`, `data.js`, `app.js`, `assets/qris-kl-gesi.jpeg`.
 - Produces: a Docker image served by Nginx on host port `8080`.
 
-- [ ] **Step 1: Create `Dockerfile`**
+- [x] **Step 1: Create `Dockerfile`**
 
 ```dockerfile
 FROM nginx:1.27-alpine
@@ -1365,7 +1365,7 @@ COPY assets /usr/share/nginx/html/assets
 EXPOSE 80
 ```
 
-- [ ] **Step 2: Create `docker-compose.yml`**
+- [x] **Step 2: Create `docker-compose.yml`**
 
 ```yaml
 services:
@@ -1376,7 +1376,7 @@ services:
     restart: unless-stopped
 ```
 
-- [ ] **Step 3: Create `.dockerignore`**
+- [x] **Step 3: Create `.dockerignore`**
 
 ```text
 .git
@@ -1388,7 +1388,7 @@ README.md
 .DS_Store
 ```
 
-- [ ] **Step 4: Create `README.md`**
+- [x] **Step 4: Create `README.md`**
 
 ````markdown
 # Laporan Wakaf Mobil Serbaguna PCM Gesi
@@ -1455,13 +1455,13 @@ node --test tests/data.test.js
 ```
 ````
 
-- [ ] **Step 5: Build and start the container**
+- [x] **Step 5: Build and start the container**
 
 ```bash
 docker compose up --build -d
 ```
 
-- [ ] **Step 6: Verify the container serves the page**
+- [x] **Step 6: Verify the container serves the page**
 
 ```bash
 curl -s http://localhost:8080 | grep -q "Laporan Wakaf Mobil Serbaguna" && echo "PAGE OK"
@@ -1475,7 +1475,7 @@ PAGE OK
 200
 ```
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add Dockerfile docker-compose.yml .dockerignore README.md
@@ -1493,7 +1493,7 @@ git commit -m "chore: package static report with Docker and document usage"
 - Consumes: everything from Tasks 1–5.
 - Produces: verified evidence that the live Sheet data, calculations, UI, and Docker deployment agree.
 
-- [ ] **Step 1: Run the automated data tests**
+- [x] **Step 1: Run the automated data tests**
 
 ```bash
 node --test tests/data.test.js
@@ -1501,7 +1501,7 @@ node --test tests/data.test.js
 
 Expected: all tests pass.
 
-- [ ] **Step 2: Run the data module against the live Sheet**
+- [x] **Step 2: Run the data module against the live Sheet**
 
 ```bash
 node -e '
@@ -1559,13 +1559,13 @@ Expected output:
 
 The important values to check are `totalMasuk`, `totalKeluar`, `totalTerkumpul`, `pewakafCount`, `topDonor`, and `latestHistory`.
 
-- [ ] **Step 3: Reconcile the Sheet summary**
+- [x] **Step 3: Reconcile the Sheet summary**
 
 The spreadsheet’s own “Total Lunas” cell currently shows `Rp4.400.000`, while the sum of all `Lunas` transaction rows is `Rp6.650.000`. The website intentionally computes from transaction rows, so it shows `Rp6.650.000`.
 
 Action: tell the user about this discrepancy and ask them to update the spreadsheet summary formula so the Sheet and the website agree. Do not change the website to read the summary cell.
 
-- [ ] **Step 4: Verify the Docker deployment**
+- [x] **Step 4: Verify the Docker deployment**
 
 ```bash
 docker compose up --build -d
@@ -1586,7 +1586,7 @@ PAGE OK
 200
 ```
 
-- [ ] **Step 5: Verify in the browser**
+- [x] **Step 5: Verify in the browser**
 
 Open `http://localhost:8080` and confirm:
 
@@ -1598,7 +1598,7 @@ Open `http://localhost:8080` and confirm:
 - Bank cards and QRIS render.
 - Mobile layout at 375px is readable.
 
-- [ ] **Step 6: Stop the container**
+- [x] **Step 6: Stop the container**
 
 ```bash
 docker compose down
