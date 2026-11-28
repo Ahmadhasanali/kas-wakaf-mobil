@@ -1,0 +1,8 @@
+.git
+.gitignore
+docs
+mockup
+tests
+README.md
+*.log
+.DS_Store
