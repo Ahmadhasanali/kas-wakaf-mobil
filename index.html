@@ -1,149 +1,220 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Laporan transparansi dana wakaf mobil serbaguna PCM Gesi: total terkumpul, progres target, leaderboard pewakaf, riwayat transaksi, dan informasi transfer.">
-  <title>Laporan Wakaf Mobil Serbaguna PCM Gesi</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Laporan transparansi dana wakaf mobil serbaguna PCM Gesi: total terkumpul, progres target, leaderboard pewakaf, riwayat transaksi, dan informasi transfer."
+    />
+    <title>Laporan Wakaf Mobil Serbaguna PCM Gesi</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lewati ke konten</a>
 
-  <header class="hero">
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">PCM Gesi</p>
-        <h1>Laporan Wakaf Mobil Serbaguna</h1>
-        <p class="hero-subtitle">Transparansi dana wakaf untuk pengadaan mobil serbaguna PCM Gesi.</p>
+    <header class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">PCM Gesi</p>
+          <h1>Laporan Wakaf Mobil Serbaguna</h1>
+          <p class="hero-subtitle">
+            Transparansi dana wakaf untuk pengadaan mobil serbaguna PCM Gesi.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <p class="last-updated" id="last-updated" aria-live="polite"></p>
+          <button class="button-ghost" id="reload-button" type="button">
+            Muat Ulang Data
+          </button>
+        </div>
       </div>
-      <div class="hero-meta">
-        <p class="last-updated" id="last-updated" aria-live="polite"></p>
-        <button class="button-ghost" id="reload-button" type="button">Muat Ulang Data</button>
+    </header>
+
+    <main id="main" class="container">
+      <div class="state-panel">
+        <p
+          id="status"
+          class="status"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+        <button
+          id="retry-button"
+          class="button-outline retry-button"
+          type="button"
+          hidden
+        >
+          Coba Lagi
+        </button>
       </div>
-    </div>
-  </header>
 
-  <main id="main" class="container">
-    <div class="state-panel">
-      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
-      <button id="retry-button" class="button-outline retry-button" type="button" hidden>Coba Lagi</button>
-    </div>
-
-    <div id="content" hidden>
-      <section class="card summary" aria-labelledby="summary-title">
-        <div class="summary-head">
-          <div>
-            <h2 id="summary-title">Total Dana Terkumpul</h2>
-            <p id="total-collected" class="total">Rp 0</p>
+      <div id="content" hidden>
+        <section class="card summary" aria-labelledby="summary-title">
+          <div class="summary-head">
+            <div>
+              <h2 id="summary-title">Total Dana Terkumpul</h2>
+              <p id="total-collected" class="total">Rp 0</p>
+            </div>
           </div>
-          <p class="summary-note">Hanya transaksi berstatus <strong>Lunas</strong></p>
-        </div>
 
-        <div class="progress-wrap">
-          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progres dana wakaf">
-            <div id="progress-bar" class="progress-bar"></div>
+          <div class="progress-wrap">
+            <div
+              class="progress"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-label="Progres dana wakaf"
+            >
+              <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div class="progress-labels">
+              <span><strong id="progress-percent">0%</strong> dari target</span>
+              <span
+                >Target <strong id="target-amount">Rp 250.000.000</strong></span
+              >
+            </div>
           </div>
-          <div class="progress-labels">
-            <span><strong id="progress-percent">0%</strong> dari target</span>
-            <span>Target <strong id="target-amount">Rp 250.000.000</strong></span>
+
+          <dl class="stats">
+            <div>
+              <dt>Wakaf Masuk</dt>
+              <dd id="total-income">Rp 0</dd>
+            </div>
+            <div>
+              <dt>Wakaf Tersalurkan</dt>
+              <dd id="total-expense">Rp 0</dd>
+            </div>
+            <div>
+              <dt>Jumlah Pewakaf</dt>
+              <dd id="donor-count">0</dd>
+            </div>
+            <div>
+              <dt>Sisa Target</dt>
+              <dd id="target-remaining">Rp 250.000.000</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="card" aria-labelledby="leaderboard-title">
+          <div class="section-head">
+            <div>
+              <h2 id="leaderboard-title">Leaderboard Pewakaf</h2>
+            </div>
+            <span class="count-pill" id="donor-count-pill">0 pewakaf</span>
           </div>
-        </div>
 
-        <dl class="stats">
-          <div><dt>Pemasukan Lunas</dt><dd id="total-income">Rp 0</dd></div>
-          <div><dt>Pengeluaran Lunas</dt><dd id="total-expense">Rp 0</dd></div>
-          <div><dt>Jumlah Pewakaf</dt><dd id="donor-count">0</dd></div>
-          <div><dt>Sisa Target</dt><dd id="target-remaining">Rp 250.000.000</dd></div>
-        </dl>
-      </section>
-
-      <section class="card" aria-labelledby="leaderboard-title">
-        <div class="section-head">
-          <div>
-            <h2 id="leaderboard-title">Leaderboard Pewakaf</h2>
-            <p class="section-note">Berdasarkan total wakaf tunai yang sudah lunas.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Peringkat</th>
+                  <th scope="col">Nama</th>
+                  <th scope="col" class="amount">Total Wakaf</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
           </div>
-          <span class="count-pill" id="donor-count-pill">0 pewakaf</span>
-        </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Peringkat</th>
-                <th scope="col">Nama</th>
-                <th scope="col" class="amount">Total Wakaf</th>
-              </tr>
-            </thead>
-            <tbody id="leaderboard-body"></tbody>
-          </table>
-        </div>
+          <button
+            class="button-outline table-toggle"
+            id="leaderboard-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="leaderboard-body"
+            data-label="Lihat semua pewakaf"
+            hidden
+          >
+            Lihat semua pewakaf
+          </button>
+        </section>
 
-        <button class="button-outline table-toggle" id="leaderboard-toggle" type="button" aria-expanded="false" aria-controls="leaderboard-body" data-label="Lihat semua pewakaf" hidden>Lihat semua pewakaf</button>
-      </section>
-
-      <section class="card" aria-labelledby="history-title">
-        <div class="section-head">
-          <div>
-            <h2 id="history-title">Riwayat Transaksi</h2>
-            <p class="section-note">Hanya transaksi berstatus lunas, terbaru di atas.</p>
+        <section class="card" aria-labelledby="history-title">
+          <div class="section-head">
+            <div>
+              <h2 id="history-title">Riwayat Transaksi</h2>
+            </div>
           </div>
-        </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Tanggal</th>
-                <th scope="col">Nama / Deskripsi</th>
-                <th scope="col">Kategori</th>
-                <th scope="col" class="amount">Nominal</th>
-              </tr>
-            </thead>
-            <tbody id="history-body"></tbody>
-          </table>
-        </div>
-
-        <button class="button-outline table-toggle" id="history-toggle" type="button" aria-expanded="false" aria-controls="history-body" data-label="Lihat semua riwayat" hidden>Lihat semua riwayat</button>
-      </section>
-
-      <section class="card" aria-labelledby="transfer-title">
-        <div class="section-head">
-          <div>
-            <h2 id="transfer-title">Informasi Transfer</h2>
-            <p class="section-note">Salurkan wakaf melalui rekening resmi berikut.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Tanggal</th>
+                  <th scope="col">Nama / Deskripsi</th>
+                  <th scope="col">Kategori</th>
+                  <th scope="col" class="amount">Nominal</th>
+                </tr>
+              </thead>
+              <tbody id="history-body"></tbody>
+            </table>
           </div>
-        </div>
 
-        <div class="transfer-grid">
-          <div id="bank-list" class="bank-list"></div>
+          <button
+            class="button-outline table-toggle"
+            id="history-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="history-body"
+            data-label="Lihat semua riwayat"
+            hidden
+          >
+            Lihat semua riwayat
+          </button>
+        </section>
 
-          <div class="qris">
-            <h3>QRIS</h3>
-            <a href="assets/qris-kl-gesi.jpeg" target="_blank" rel="noopener">
-              <img id="qris-image" src="assets/qris-kl-gesi.jpeg" alt="QRIS Wakaf Mobil Serbaguna PCM Gesi" loading="lazy">
-            </a>
-            <p>Pindai QRIS ini melalui aplikasi pembayaran yang mendukung QRIS. Ketuk gambar untuk memperbesar.</p>
-            <p id="qris-fallback" hidden>Gambar QRIS tidak dapat dimuat. <a href="assets/qris-kl-gesi.jpeg">Buka gambar QRIS</a>.</p>
+        <section class="card" aria-labelledby="transfer-title">
+          <div class="section-head">
+            <div>
+              <h2 id="transfer-title">Informasi Transfer</h2>
+              <p class="section-note">
+                Salurkan wakaf melalui rekening resmi berikut.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
-    </div>
-  </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p id="footer-note">Data diambil dari Google Spreadsheet, hanya menampilkan transaksi berstatus Lunas.</p>
-      <p class="footer-org">PCM Gesi · 2026</p>
-    </div>
-  </footer>
+          <div class="transfer-grid">
+            <div id="bank-list" class="bank-list"></div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+            <div class="qris">
+              <h3>QRIS</h3>
+              <a href="assets/qris-kl-gesi.jpeg" target="_blank" rel="noopener">
+                <img
+                  id="qris-image"
+                  src="assets/qris-kl-gesi.jpeg"
+                  alt="QRIS Wakaf Mobil Serbaguna PCM Gesi"
+                  loading="lazy"
+                />
+              </a>
+              <p>
+                Pindai QRIS ini melalui aplikasi pembayaran yang mendukung QRIS.
+                Ketuk gambar untuk memperbesar.
+              </p>
+              <p id="qris-fallback" hidden>
+                Gambar QRIS tidak dapat dimuat.
+                <a href="assets/qris-kl-gesi.jpeg">Buka gambar QRIS</a>.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
 
-  <script src="config.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
-</body>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p id="footer-note">Data diambil dari Google Spreadsheet</p>
+        <p class="footer-org">PCM Gesi · 2026</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>
