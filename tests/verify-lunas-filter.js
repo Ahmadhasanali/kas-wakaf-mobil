@@ -16,8 +16,8 @@ fetch(url)
     const indexOf = (name) =>
       header.findIndex((cell) => String(cell || "").trim().toLowerCase() === name);
     const statusIndex = indexOf("status");
-    const nameIndex = indexOf("nama / deskripsi");
-    const totalIndex = indexOf("total harga");
+    const nameIndex = indexOf("nama wakif");
+    const totalIndex = indexOf("nominal wakaf (rp)");
 
     const belumLunas = rows.slice(headerIndex + 1).filter((row) => {
       const status = String(row[statusIndex] || "").trim().toLowerCase();

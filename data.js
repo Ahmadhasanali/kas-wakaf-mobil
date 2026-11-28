@@ -101,12 +101,7 @@
   function findHeaderRow(rows) {
     for (let i = 0; i < rows.length; i += 1) {
       const cells = rows[i].map((cell) => String(cell || "").trim().toLowerCase());
-      if (
-        cells.includes("tanggal") &&
-        cells.includes("kategori") &&
-        cells.includes("total harga") &&
-        cells.includes("status")
-      ) {
+      if (cells.includes("tanggal") && cells.includes("status")) {
         return i;
       }
     }
@@ -114,8 +109,18 @@
   }
 
   function columnIndex(header, name) {
-    const target = name.toLowerCase();
+    const target = String(name).trim().toLowerCase();
     return header.findIndex((cell) => String(cell || "").trim().toLowerCase() === target);
+  }
+
+  function resolveColumn(header, names) {
+    for (let i = 0; i < names.length; i += 1) {
+      const index = columnIndex(header, names[i]);
+      if (index !== -1) {
+        return index;
+      }
+    }
+    return -1;
   }
 
   function buildDataset(rows, options) {
@@ -128,13 +133,13 @@
     }
 
     const header = rows[headerRowIndex];
-    const dateIndex = columnIndex(header, "Tanggal");
-    const categoryIndex = columnIndex(header, "Kategori");
-    const nameIndex = columnIndex(header, "Nama / Deskripsi");
-    const totalIndex = columnIndex(header, "Total Harga");
-    const statusIndex = columnIndex(header, "Status");
+    const dateIndex = resolveColumn(header, ["Tanggal"]);
+    const categoryIndex = resolveColumn(header, ["Kategori"]);
+    const nameIndex = resolveColumn(header, ["Nama Wakif", "Nama / Deskripsi"]);
+    const totalIndex = resolveColumn(header, ["Nominal Wakaf (Rp)", "Total Harga"]);
+    const statusIndex = resolveColumn(header, ["Status"]);
 
-    if ([dateIndex, categoryIndex, nameIndex, totalIndex, statusIndex].some((index) => index === -1)) {
+    if ([dateIndex, nameIndex, totalIndex, statusIndex].some((index) => index === -1)) {
       throw new Error("Kolom wajib pada spreadsheet tidak lengkap.");
     }
 
@@ -149,8 +154,8 @@
       if (status !== "lunas") continue;
 
       const category = String(row[categoryIndex] || "").trim().toLowerCase();
-      const isIncome = category === "pemasukan";
-      const isExpense = category === "pengeluaran";
+      const isIncome = categoryIndex === -1 ? true : category === "pemasukan";
+      const isExpense = categoryIndex === -1 ? false : category === "pengeluaran";
       if (!isIncome && !isExpense) continue;
 
       const amount = parseAmount(row[totalIndex]);

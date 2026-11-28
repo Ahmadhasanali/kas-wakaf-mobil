@@ -105,3 +105,25 @@ test("buildDataset throws when required headers are missing", () => {
     /Header transaksi tidak ditemukan/
   );
 });
+
+const newSheetRows = [
+  ["PENCATATAN WAKAF MOBIL SERBAGUNA PCM", "", "", "", "", "", "", ""],
+  ["Daftar wakif beserta nominal wakaf dan status penerimaannya", "", "", "", "", "", "", ""],
+  ["", "", "", "", "", "", "", ""],
+  ["No", "Tanggal", "Nama Wakif", "Alamat", "Nominal Wakaf (Rp)", "Status", "Penanggung Jawab"],
+  ["1", "15/11/2026", "Warni", "", "1,000,000", "Belum Lunas", ""],
+  ["2", "15/11/2026", "Sukadi", "", "200,000", "Lunas", ""],
+];
+
+test("buildDataset aligns with the new spreadsheet column layout", () => {
+  const dataset = buildDataset(newSheetRows, { targetDana: 250000000 });
+
+  assert.equal(dataset.totalMasuk, 200000);
+  assert.equal(dataset.totalKeluar, 0);
+  assert.equal(dataset.totalTerkumpul, 200000);
+  assert.equal(dataset.pewakafCount, 1);
+  assert.equal(dataset.history.length, 1);
+  assert.equal(dataset.history[0].name, "Sukadi");
+  assert.equal(dataset.history[0].categoryLabel, "Masuk");
+  assert.equal(dataset.history[0].isIncome, true);
+});
