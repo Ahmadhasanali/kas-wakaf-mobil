@@ -159,7 +159,7 @@
     body.textContent = "";
 
     if (history.length === 0) {
-      body.appendChild(emptyRow(4, "Belum ada transaksi yang lunas."));
+      body.appendChild(emptyRow(5, "Belum ada transaksi yang lunas."));
       applyPreview("history-toggle", 0, HISTORY_PREVIEW);
       return;
     }
@@ -191,7 +191,12 @@
       amount.className = `amount ${entry.isIncome ? "amount-income" : "amount-expense"}`;
       amount.textContent = `${entry.isIncome ? "+" : "-"} ${dataApi.formatRupiah(entry.amount)}`;
 
-      tr.append(date, name, category, amount);
+      const address = document.createElement("td");
+      address.dataset.label = "Alamat";
+      address.className = "address-cell";
+      address.textContent = entry.address || "-";
+
+      tr.append(date, name, category, amount, address);
       body.appendChild(tr);
     });
 

@@ -138,6 +138,7 @@
     const nameIndex = resolveColumn(header, ["Nama Wakif", "Nama / Deskripsi"]);
     const totalIndex = resolveColumn(header, ["Nominal Wakaf (Rp)", "Total Harga"]);
     const statusIndex = resolveColumn(header, ["Status"]);
+    const addressIndex = resolveColumn(header, ["Alamat"]);
 
     if ([dateIndex, nameIndex, totalIndex, statusIndex].some((index) => index === -1)) {
       throw new Error("Kolom wajib pada spreadsheet tidak lengkap.");
@@ -180,6 +181,7 @@
         isIncome,
         sortKey: date ? date.getTime() : 0,
         originalIndex: i,
+        address: String(row[addressIndex] || "").trim(),
       });
     }
 
