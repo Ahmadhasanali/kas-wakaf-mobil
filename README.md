@@ -2,18 +2,45 @@
 
 Website laporan statis untuk menampilkan total dana wakaf yang sudah lunas, progres target, leaderboard pewakaf, riwayat transaksi, dan informasi transfer bank + QRIS.
 
-## Menjalankan dengan Docker
+## Menjalankan dengan Docker (Production + Traefik)
+
+Setup ini menggunakan **Traefik** sebagai reverse proxy yang sudah berjalan di server ini
+(container `traefik`, berbagi network eksternal `traefik-public`), dengan akses publik melalui
+**Cloudflare Tunnel** (TLS dikelola Cloudflare, lalu tunnel meneruskan ke Traefik).
+
+### Struktur
+
+- `docker-compose.yml` — layanan `web` (nginx static) yang terhubung ke network `traefik-public`
+- `traefik.yml` — konfigurasi static Traefik (entrypoint, Docker provider, dashboard) — **milik server Traefik utama** di `/root/app/traefik`
+- `nginx.conf` — server block nginx (gzip, cache, security headers)
+
+### Menjalankan
 
 ```bash
-docker compose up --build -d
+docker compose up -d --build
 ```
 
-Buka `http://localhost:8080`.
+### Akses
 
-Hentikan container:
+- **Web app**: `http://localhost:80` → via Cloudflare Tunnel diharapkan di:
+  `kas-wakaf-mobil.ahmadhasan.my.id`
+- **Dashboard Traefik**: `http://localhost:8081/dashboard`
+
+### Cloudflare Tunnel
+
+Tunnel Cloudflare (`cloudflared`) harus dikonfigurasi dengan ingress service:
+
+```yaml
+- hostname: kas-wakaf-mobil.ahmadhasan.my.id
+  service: http://localhost:80
+```
+
+### Update / stop
 
 ```bash
-docker compose down
+docker compose up -d --build   # rebuild & jalankan ulang
+docker compose logs -f web     # lihat log web (nginx)
+docker compose down             # stop & remove container
 ```
 
 ## Menjalankan tanpa Docker
@@ -52,7 +79,7 @@ Edit `config.js`:
 Setelah mengubah `config.js`, jalankan ulang container:
 
 ```bash
-docker compose up --build -d
+docker compose up -d --build
 ```
 
 ## Menjalankan test data

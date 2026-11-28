@@ -1,6 +1,18 @@
 services:
   web:
     build: .
-    ports:
-      - "8080:80"
     restart: unless-stopped
+    networks:
+      - traefik-public
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.wakaf.rule=Host(`kas-wakaf-mobil.ahmadhasan.my.id`)"
+      - "traefik.http.routers.wakaf.entrypoints=web"
+      - "traefik.http.routers.wakaf.priority=1"
+      - "traefik.http.routers.wakaf.middlewares=rate-limit@file"
+      - "traefik.http.services.wakaf.loadbalancer.server.port=80"
+      - "traefik.docker.network=traefik-public"
+
+networks:
+  traefik-public:
+    external: true
